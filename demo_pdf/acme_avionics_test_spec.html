@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Acme Avionics - Environmental Test Specification AV-200-ETS-001</title>
+<style>
+  @page { margin: 2cm; size: A4; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1a1a1a; max-width: 800px; margin: 0 auto; padding: 40px; }
+  h1 { font-size: 18pt; color: #003B5C; border-bottom: 3px solid #003B5C; padding-bottom: 8px; margin-top: 0; }
+  h2 { font-size: 14pt; color: #003B5C; margin-top: 30px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 11pt; color: #333; margin-top: 15px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; border: 2px solid #003B5C; padding: 20px; background: #f8fafc; }
+  .header-left { }
+  .header-right { text-align: right; font-size: 9pt; color: #666; }
+  .company { font-size: 20pt; font-weight: bold; color: #003B5C; }
+  .doc-title { font-size: 14pt; color: #555; margin-top: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 10pt; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; }
+  th { background: #f0f4f8; font-weight: 600; color: #003B5C; }
+  .note { background: #fff3cd; border-left: 4px solid #f59e0b; padding: 8px 12px; margin: 10px 0; font-size: 10pt; }
+  .important { background: #fee2e2; border-left: 4px solid #ef4444; padding: 8px 12px; margin: 10px 0; font-size: 10pt; }
+  .spec-row { display: flex; gap: 20px; margin: 4px 0; }
+  .spec-label { font-weight: 600; min-width: 140px; color: #555; }
+  .spec-value { color: #1a1a1a; }
+  .footer { margin-top: 40px; padding-top: 15px; border-top: 2px solid #003B5C; font-size: 9pt; color: #666; text-align: center; }
+  .classification { display: inline-block; background: #003B5C; color: white; padding: 3px 12px; font-size: 9pt; font-weight: bold; letter-spacing: 1px; }
+  @media print { body { padding: 0; } .header { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="company">ACME AVIONICS LTD</div>
+    <div class="doc-title">Environmental Test Specification</div>
+  </div>
+  <div class="header-right">
+    <strong>Document Ref:</strong> AV-200-ETS-001 Rev A<br>
+    <strong>Date:</strong> 12 January 2025<br>
+    <strong>Pages:</strong> 4<br>
+    <span class="classification">COMMERCIAL IN CONFIDENCE</span>
+  </div>
+</div>
+
+<h2>1. Equipment Under Test</h2>
+
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Equipment Name</td><td>AV-200 Navigation Unit</td></tr>
+  <tr><td>Part Number</td><td>AV-200-NAV-01 Rev B</td></tr>
+  <tr><td>Serial Numbers</td><td>TBD (3 production-representative units)</td></tr>
+  <tr><td>Software Version</td><td>v4.2.1 (release candidate)</td></tr>
+  <tr><td>Dimensions</td><td>200mm (L) × 150mm (W) × 50mm (H)</td></tr>
+  <tr><td>Weight</td><td>1.2 kg (including connectors)</td></tr>
+  <tr><td>Mounting</td><td>4× M5 mounting holes, 160mm × 120mm pattern</td></tr>
+  <tr><td>Connector</td><td>MIL-DTL-38999 Series III, 25-pin</td></tr>
+  <tr><td>Input Voltage</td><td>28 VDC nominal (18–32 VDC operating range)</td></tr>
+  <tr><td>Power Draw</td><td>15W continuous, 22W peak (during GPS acquisition)</td></tr>
+  <tr><td>Grounding</td><td>Chassis ground via mounting points</td></tr>
+</table>
+
+<h2>2. Test Requirements — RTCA DO-160G</h2>
+
+<h3>2.1 Temperature and Altitude — Section 4</h3>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Category</td><td>A3 (airborne equipment, unpressurised zone)</td></tr>
+  <tr><td>Operating Range</td><td>-40°C to +70°C</td></tr>
+  <tr><td>Short-term Non-operating</td><td>-55°C to +85°C (2 hours)</td></tr>
+  <tr><td>Altitude</td><td>Up to 35,000 ft</td></tr>
+</table>
+<div class="note">
+  <strong>NOTE:</strong> Operating temperature range is PRELIMINARY. Final confirmation expected by 28 January 2025.
+</div>
+
+<h3>2.2 Vibration — Section 8</h3>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Category</td><td>S2 (standard, fixed-wing)</td></tr>
+  <tr><td>Test Type</td><td>Sine and random combined</td></tr>
+  <tr><td>Axes</td><td>All three axes</td></tr>
+  <tr><td>Duration</td><td>Per DO-160G Section 8 curve set</td></tr>
+  <tr><td>Operating Condition</td><td>Unit must remain powered during vibration</td></tr>
+</table>
+<div class="note">
+  <strong>NOTE:</strong> Fixture design to be agreed with laboratory prior to testing.
+</div>
+
+<h3>2.3 Humidity — Section 6</h3>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Category</td><td>A (standard)</td></tr>
+  <tr><td>Cycles</td><td>Per DO-160G Section 6 requirements</td></tr>
+  <tr><td>Operational Test</td><td>No — visual/functional inspection post-test only</td></tr>
+</table>
+
+<h3>2.4 Power Input — Section 16 (OPTIONAL)</h3>
+<table>
+  <tr><th>Parameter</th><th>Value</th></tr>
+  <tr><td>Category</td><td>A (28 VDC)</td></tr>
+  <tr><td>Tests</td><td>Normal operation, undervoltage, overvoltage, surges</td></tr>
+</table>
+<div class="note">
+  <strong>NOTE:</strong> Section 16 testing to be quoted separately if required.
+</div>
+
+<h2>3. Functional Monitoring Requirements</h2>
+
+<h3>3.1 Parameters to Monitor During Testing</h3>
+<table>
+  <tr><th>#</th><th>Parameter</th><th>Pass Criteria</th></tr>
+  <tr><td>1</td><td>GPS satellite lock status</td><td>Minimum 4 satellites acquired</td></tr>
+  <tr><td>2</td><td>Navigation solution accuracy</td><td>CEP < 10m</td></tr>
+  <tr><td>3</td><td>Internal temperature sensors</td><td>All within design limits</td></tr>
+  <tr><td>4</td><td>Communication bus health</td><td>ARINC 429 output active</td></tr>
+  <tr><td>5</td><td>Power consumption</td><td>Within 15W ± 10% continuous</td></tr>
+</table>
+
+<h3>3.2 Pass/Fail Criteria</h3>
+<p><strong>PASS:</strong> All parameters remain within stated limits throughout the entire test duration.</p>
+<p><strong>FAIL:</strong> Any parameter exceeds limits for more than 5 seconds continuously.</p>
+
+<h3>3.3 Test Equipment Required</h3>
+<ul>
+  <li>GPS simulator (12-channel minimum)</li>
+  <li>ARINC 429 bus analyser</li>
+  <li>DC power supply with measurement capability</li>
+  <li>Data acquisition system (1 Hz minimum sample rate)</li>
+</ul>
+
+<h2>4. Logistics & Schedule</h2>
+
+<table>
+  <tr><th>Milestone</th><th>Date</th><th>Notes</th></tr>
+  <tr><td>Quote Required</td><td>31 January 2025</td><td></td></tr>
+  <tr><td>Test Units Shipped</td><td>3 February 2025</td><td>3 units, ESD packaging</td></tr>
+  <tr><td>Testing Starts</td><td>17 February 2025</td><td>No later than</td></tr>
+  <tr><td>Results Delivered</td><td>31 March 2025</td><td><strong>HARD DEADLINE</strong></td></tr>
+</table>
+
+<div class="important">
+  <strong>HANDLING:</strong> Equipment is ESD SENSITIVE — Class 1 per ANSI/ESD S20.20. Anti-static packaging required for all transport. Maintain relative humidity > 30% during unpacking.
+</div>
+
+<h2>5. Deliverables Required</h2>
+<ul>
+  <li>Full test report per RTCA DO-160G</li>
+  <li>Raw data files (CSV format)</li>
+  <li>Test photographs (setup and any anomalies)</li>
+  <li>Certificate of compliance</li>
+</ul>
+
+<h2>6. Commercial & Contact</h2>
+
+<table>
+  <tr><th>Role</th><th>Name</th><th>Contact</th></tr>
+  <tr><td>Technical Contact</td><td>John Smith, Senior Systems Engineer</td><td>john.smith@acme-avionics.com<br>+44 1234 567890</td></tr>
+  <tr><td>Commercial Contact</td><td>Sarah Jones, Procurement Manager</td><td>sarah.jones@acme-avionics.com<br>+44 1234 567891</td></tr>
+</table>
+
+<p><strong>Purchase Order:</strong> Will follow upon acceptance of quote<br>
+<strong>Payment Terms:</strong> Net 30 days from invoice</p>
+
+<h3>Assumptions</h3>
+<ul>
+  <li>Laboratory will provide vibration fixture (customer to approve design)</li>
+  <li>GPS simulator provided by laboratory</li>
+  <li>Tests may be witnessed by customer engineer (dates TBC)</li>
+</ul>
+
+<div class="footer">
+  ACME AVIONICS LTD — AV-200-ETS-001 Rev A — Page 4 of 4<br>
+  COMMERCIAL IN CONFIDENCE — Do not distribute without written permission
+</div>
+
+</body>
+</html>

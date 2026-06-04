@@ -1,0 +1,1 @@
+"""EXAP Assessment Platform package."""

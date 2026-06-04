@@ -1,0 +1,56 @@
+# EXAP Assessment Platform - Databricks Asset Bundle
+bundle:
+  name: exap-assessment-platform
+
+sync:
+  include:
+    - "app/**"
+  exclude:
+    - "app/frontend/node_modules/**"
+    - "app/frontend/src/**"
+    - "app/**/__pycache__/**"
+    - "app/**/.venv/**"
+    - "app/tests/**"
+
+resources:
+  apps:
+    exap-assessment-platform:
+      name: "exap-assessment-platform"
+      description: "EXAP Fire Door Numerical Assessment & Evidence Search Platform"
+      source_code_path: ./app
+      config:
+        command:
+          - "uvicorn"
+          - "main:app"
+          - "--host"
+          - "0.0.0.0"
+          - "--port"
+          - "8000"
+        env:
+          - name: DATABRICKS_HOST
+            value: https://fevm-serverless-stable-0esuib.cloud.databricks.com
+          - name: DATABRICKS_WAREHOUSE_ID
+            value_from: sql-warehouse
+          - name: WARWICK_CATALOG
+            value: serverless_stable_0esuib_catalog
+          - name: WARWICK_SCHEMA
+            value: warwick_quoting
+          - name: WARWICK_MODEL_ENDPOINT
+            value: databricks-meta-llama-3-3-70b-instruct
+          - name: ENABLE_VECTOR_SEARCH
+            value: "false"
+          - name: ENABLE_WEB_SEARCH
+            value: "false"
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: "015f965b7e3560dc"
+            permission: CAN_USE
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://fevm-serverless-stable-0esuib.cloud.databricks.com
+      profile: fe-vm-serverless

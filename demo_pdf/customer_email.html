@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Email — Acme Avionics DO-160G Enquiry</title>
+<style>
+  @page { margin: 2cm; size: A4; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.6; color: #1a1a1a; max-width: 750px; margin: 0 auto; padding: 40px; }
+  .email-header { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 25px; }
+  .email-field { display: flex; gap: 12px; margin: 4px 0; font-size: 10pt; }
+  .email-label { font-weight: 600; color: #64748b; min-width: 60px; }
+  .email-value { color: #1e293b; }
+  .email-body { padding: 0 5px; }
+  .email-body p { margin: 12px 0; }
+  .signature { margin-top: 30px; padding-top: 15px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 10pt; }
+  h1 { font-size: 16pt; color: #003B5C; margin-bottom: 20px; }
+  .print-note { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; font-size: 9pt; color: #1e40af; }
+  @media print { .print-note { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="print-note">
+  <strong>Demo Document:</strong> Print this page to PDF (Cmd+P → Save as PDF) to use as a sample customer email for the Warwick Quoting Assistant demo.
+</div>
+
+<h1>Customer Email — DO-160G Test Enquiry</h1>
+
+<div class="email-header">
+  <div class="email-field"><span class="email-label">From:</span><span class="email-value">John Smith &lt;john.smith@acme-avionics.com&gt;</span></div>
+  <div class="email-field"><span class="email-label">To:</span><span class="email-value">quotes@warwick-testing.com</span></div>
+  <div class="email-field"><span class="email-label">CC:</span><span class="email-value">Sarah Jones &lt;sarah.jones@acme-avionics.com&gt;</span></div>
+  <div class="email-field"><span class="email-label">Date:</span><span class="email-value">Monday, 13 January 2025, 09:42</span></div>
+  <div class="email-field"><span class="email-label">Subject:</span><span class="email-value">DO-160G Testing Quote Request — AV-200 Navigation Unit</span></div>
+  <div class="email-field"><span class="email-label">Attach:</span><span class="email-value">AV-200-ETS-001_RevA.pdf (2.3 MB)</span></div>
+</div>
+
+<div class="email-body">
+<p>Hi Warwick team,</p>
+
+<p>Hope you're well. We're looking for a quote for DO-160G environmental testing on our new AV-200 navigation unit. I've attached the full test spec (AV-200-ETS-001 Rev A) but wanted to give you the headlines here as well.</p>
+
+<p><strong>Equipment:</strong> AV-200 Navigation Unit, part number AV-200-NAV-01 Rev B. It's approximately 200mm × 150mm × 50mm, weighs about 1.2kg, and operates on 28VDC at around 15W continuous draw.</p>
+
+<p><strong>Testing required:</strong></p>
+<ul>
+  <li>Temperature and Altitude — DO-160G Section 4 (we think Category A3 applies but please confirm)</li>
+  <li>Vibration — DO-160G Section 8 (sine + random, all three axes, unit must stay powered)</li>
+  <li>Humidity — DO-160G Section 6 (standard Category A)</li>
+  <li>Power Input — DO-160G Section 16 — this one is optional, please quote separately</li>
+</ul>
+
+<p><strong>Key points:</strong></p>
+<ul>
+  <li>We have 3 test samples available, shipping by 3 February</li>
+  <li>The unit needs functional monitoring during vibration — mainly GPS lock status and ARINC 429 bus health</li>
+  <li>Equipment is ESD sensitive (Class 1) — needs anti-static handling</li>
+  <li>We're still finalising the operating temperature range — probably -40°C to +70°C but I'll confirm by end of January</li>
+</ul>
+
+<p><strong>Timeline:</strong> We ideally need testing to start no later than 17 Feb, with results delivered by end of March (31 March is a hard deadline from our customer). Could you send the quote by 31 January?</p>
+
+<p>A couple of things I'm not sure about:</p>
+<ul>
+  <li>Do you provide the vibration fixture or do we need to supply one? We'd prefer you design it based on our mounting pattern (4× M5, 160×120mm)</li>
+  <li>Do you have a GPS simulator available or do we need to send ours?</li>
+  <li>Can we witness some of the tests? Dates TBC but probably just vibration</li>
+</ul>
+
+<p>Happy to jump on a call if you need any more detail. Sarah (CC'd) is handling the commercial side so please copy her on the quote.</p>
+
+<p>Cheers,</p>
+
+<div class="signature">
+  <strong>John Smith</strong><br>
+  Senior Systems Engineer<br>
+  Acme Avionics Ltd<br>
+  +44 1234 567890<br>
+  john.smith@acme-avionics.com
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+command:
+  - "uvicorn"
+  - "main:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+env:
+  - name: DATABRICKS_HOST
+    value: https://fevm-serverless-stable-0esuib.cloud.databricks.com
+  - name: DATABRICKS_WAREHOUSE_ID
+    value_from: sql-warehouse
+  - name: WARWICK_CATALOG
+    value: serverless_stable_0esuib_catalog
+  - name: WARWICK_SCHEMA
+    value: warwick_quoting
+  - name: WARWICK_MODEL_ENDPOINT
+    value: databricks-meta-llama-3-3-70b-instruct
+  - name: ENABLE_VECTOR_SEARCH
+    value: "false"
+  - name: ENABLE_WEB_SEARCH
+    value: "true"
+  - name: TAVILY_API_KEY
+    value: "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"
+  - name: NIMBLE_API_KEY
+    value: "6ce8388ddb7d4e3c839351500603ecb7cd94cae78d794df3bb70c0713374afcb"
+resources:
+  - name: sql-warehouse
+    sql_warehouse:
+      id: "015f965b7e3560dc"
+      permission: CAN_USE
+  - name: model-serving
+    serving_endpoint:
+      name: "databricks-meta-llama-3-3-70b-instruct"
+      permission: CAN_QUERY
